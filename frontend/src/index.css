@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+html {
+  scroll-padding-top: 4rem;
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 5rem;
+  }
+}
