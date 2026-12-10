@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { siteConfig } from "../../config/siteConfig";
+import PartnerLogo from "../../components/PartnerLogo";
 import financeHeroImg from "../../assets/images/finance-hero.jpg";
 import loanHomeImg from "../../assets/images/loan-home.jpg";
 import loanLapImg from "../../assets/images/loan-lap.jpg";
@@ -45,6 +46,8 @@ const partnerBanks = [
   {
     name: "HDFC Bank",
     subtitle: "Housing & Banking Partner",
+    logoUrl:
+      "https://1000logos.net/wp-content/uploads/2021/06/HDFC-Bank-emblem.png",
     badge: (
       <svg viewBox="0 0 48 48" className="w-11 h-11 shrink-0" aria-hidden="true">
         <rect x="4" y="4" width="40" height="40" rx="6" fill="#ED1C24" />
@@ -69,6 +72,8 @@ const partnerBanks = [
   {
     name: "ICICI Bank",
     subtitle: "Private Sector Banking",
+    logoUrl:
+      "https://static.vecteezy.com/system/resources/previews/020/336/263/non_2x/icici-logo-icici-icon-free-free-vector.jpg",
     badge: (
       <svg viewBox="0 0 48 48" className="w-11 h-11 shrink-0" aria-hidden="true">
         <rect x="4" y="4" width="40" height="40" rx="8" fill="#9E1B32" />
@@ -80,6 +85,8 @@ const partnerBanks = [
   {
     name: "BOI",
     subtitle: "Bank of India",
+    logoUrl:
+      "https://cspbankmitra.com/wp-content/uploads/2017/10/BOI-Logo-1500x910.png",
     badge: (
       <svg viewBox="0 0 48 48" className="w-11 h-11 shrink-0" aria-hidden="true">
         <rect x="4" y="4" width="40" height="40" rx="8" fill="#00539B" />
@@ -104,6 +111,8 @@ const partnerBanks = [
   {
     name: "YES Bank",
     subtitle: "Commercial & Retail Finance",
+    logoUrl:
+      "https://www.mediainfoline.com/wp-content/uploads/2023/05/Yes-Bank-Logo.jpg",
     badge: (
       <svg viewBox="0 0 48 48" className="w-11 h-11 shrink-0" aria-hidden="true">
         <rect x="4" y="4" width="40" height="40" rx="8" fill="#0033A0" />
@@ -114,6 +123,8 @@ const partnerBanks = [
   {
     name: "Bajaj Finance",
     subtitle: "NBFC & Consumer Lending",
+    logoUrl:
+      "https://play-lh.googleusercontent.com/yfo76ZSCEwPH1C_h8-EzFLgrdoKPRN8O3ooRKB05H1Sm5e5WRF3b022dLL0bxfh_ZjfIQdAvE3mU0H2zfmsg9Ys",
     badge: (
       <svg viewBox="0 0 48 48" className="w-11 h-11 shrink-0" aria-hidden="true">
         <rect x="4" y="4" width="40" height="40" rx="8" fill="#005BAC" />
@@ -124,6 +135,8 @@ const partnerBanks = [
   {
     name: "Kotak Mahindra",
     subtitle: "Kotak Mahindra Bank",
+    logoUrl:
+      "https://i.pinimg.com/originals/c5/98/95/c5989527675eb121a7121de143bc644a.png",
     badge: (
       <svg viewBox="0 0 48 48" className="w-11 h-11 shrink-0" aria-hidden="true">
         <rect x="4" y="4" width="40" height="40" rx="8" fill="#ED1C24" />
@@ -538,9 +551,13 @@ Thank you.
             {partnerBanks.map((bank) => (
               <div
                 key={bank.name}
-                className="bg-[#F7F8F4] rounded-xl p-5 border border-gray-100 hover:border-[#C6A45A] hover:shadow-md transition flex flex-col items-center text-center"
+                className="bg-[#F7F8F4] rounded-xl p-4 sm:p-5 border border-gray-100 hover:border-[#C6A45A] hover:shadow-md transition flex flex-col items-center text-center"
               >
-                <div className="mb-3">{bank.badge}</div>
+                <PartnerLogo
+                  name={bank.name}
+                  logoUrl={bank.logoUrl}
+                  fallbackBadge={bank.badge}
+                />
                 <h3 className="text-base font-bold text-[#123E32]">
                   {bank.name}
                 </h3>

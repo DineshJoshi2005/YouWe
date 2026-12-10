@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { siteConfig } from "../../config/siteConfig";
+import PartnerLogo from "../../components/PartnerLogo";
 import realestateHeroImg from "../../assets/images/realestate-hero.jpg";
 import propertyBuyImg from "../../assets/images/property-buy.jpg";
 import propertyCommercialImg from "../../assets/images/property-commercial.jpg";
@@ -92,6 +93,8 @@ const realEstateDevelopers = [
   {
     name: "M3M",
     location: "Luxury Residential & Commercial",
+    logoUrl:
+      "https://m3mpropertyindia.com/wp-content/uploads/2025/06/m3m-logo-1.webp",
     badge: (
       <svg viewBox="0 0 48 48" className="w-11 h-11 shrink-0" aria-hidden="true">
         <rect x="4" y="4" width="40" height="40" rx="8" fill="#1C1C1C" />
@@ -103,6 +106,8 @@ const realEstateDevelopers = [
   {
     name: "Signature Global",
     location: "NCR Residential & Retail",
+    logoUrl:
+      "https://constructionxperts.co.in/wp-content/uploads/2026/04/SG-Logo-April-2026-scaled.png",
     badge: (
       <svg viewBox="0 0 48 48" className="w-11 h-11 shrink-0" aria-hidden="true">
         <rect x="4" y="4" width="40" height="40" rx="8" fill="#123E32" />
@@ -114,6 +119,8 @@ const realEstateDevelopers = [
   {
     name: "DLF",
     location: "Premium Developments",
+    logoUrl:
+      "https://www.logoshape.com/wp-content/uploads/2024/08/dlf-vector-logo_logoshape.com_.png",
     badge: (
       <svg viewBox="0 0 48 48" className="w-11 h-11 shrink-0" aria-hidden="true">
         <rect x="4" y="4" width="40" height="40" rx="8" fill="#0F2C59" />
@@ -126,6 +133,8 @@ const realEstateDevelopers = [
   {
     name: "EMAAR",
     location: "Integrated Communities",
+    logoUrl:
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Emaar_logo.svg/1920px-Emaar_logo.svg.png",
     badge: (
       <svg viewBox="0 0 48 48" className="w-11 h-11 shrink-0" aria-hidden="true">
         <rect x="4" y="4" width="40" height="40" rx="8" fill="#1B2A4A" />
@@ -136,6 +145,8 @@ const realEstateDevelopers = [
   {
     name: "Flower Valley",
     location: "Townships & Luxury Living",
+    logoUrl:
+      "https://www.propsaltlandbase.com/property/central-park-flower-valley-sector-33-sohna-gurgaon/images/central-park-flower-valley-logo.png",
     badge: (
       <svg viewBox="0 0 48 48" className="w-11 h-11 shrink-0" aria-hidden="true">
         <rect x="4" y="4" width="40" height="40" rx="8" fill="#1E5631" />
@@ -149,6 +160,8 @@ const realEstateDevelopers = [
   {
     name: "Pyramid Infrastructure",
     location: "Residential & Commercial",
+    logoUrl:
+      "https://affordablepropertymarket.com/wp-content/uploads/2021/01/about-pyramid-infratech.png",
     badge: (
       <svg viewBox="0 0 48 48" className="w-11 h-11 shrink-0" aria-hidden="true">
         <rect x="4" y="4" width="40" height="40" rx="8" fill="#7A1C1C" />
@@ -160,6 +173,8 @@ const realEstateDevelopers = [
   {
     name: "Godrej Properties",
     location: "Gurgaon & Mumbai",
+    logoUrl:
+      "https://th.bing.com/th/id/R.b698b14dffc1cdf7c209d9c50de3ab75?rik=cgYW5D8XiBbGMg&riu=http%3a%2f%2fwww.mumbaikarnews.in%2fwp-content%2fuploads%2fGodrej-Properties.jpg&ehk=d3a8WLKIgE%2f0tpWfKKpZZepK1wlOEeGrdjf5tgihBmg%3d&risl=&pid=ImgRaw&r=0",
     badge: (
       <svg viewBox="0 0 48 48" className="w-11 h-11 shrink-0" aria-hidden="true">
         <rect x="4" y="4" width="40" height="40" rx="8" fill="#2E3192" />
@@ -171,6 +186,8 @@ const realEstateDevelopers = [
   {
     name: "Danube Properties",
     location: "Dubai",
+    logoUrl:
+      "https://mullerandco.com/wp-content/uploads/2023/07/Danube-Properties-banner.jpg",
     badge: (
       <svg viewBox="0 0 48 48" className="w-11 h-11 shrink-0" aria-hidden="true">
         <rect x="4" y="4" width="40" height="40" rx="8" fill="#C8102E" />
@@ -680,9 +697,13 @@ Thank you.
             {realEstateDevelopers.map((developer) => (
               <div
                 key={developer.name}
-                className="bg-[#F7F8F4] rounded-xl p-5 sm:p-6 border border-gray-100 hover:border-[#C6A45A] hover:shadow-md transition flex flex-col items-center text-center"
+                className="bg-[#F7F8F4] rounded-xl p-4 sm:p-5 border border-gray-100 hover:border-[#C6A45A] hover:shadow-md transition flex flex-col items-center text-center"
               >
-                <div className="mb-3">{developer.badge}</div>
+                <PartnerLogo
+                  name={developer.name}
+                  logoUrl={developer.logoUrl}
+                  fallbackBadge={developer.badge}
+                />
                 <h3 className="text-base sm:text-lg font-bold text-[#123E32]">
                   {developer.name}
                 </h3>
