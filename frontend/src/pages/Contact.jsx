@@ -3,9 +3,34 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import contactOfficeImg from "../assets/images/contact-office.jpg";
 import { siteConfig } from "../config/siteConfig";
+import ImageSlider from "../components/ImageSlider";
+import { Reveal, ScrollGlide } from "../components/MotionPrimitives";
 
-const contactSupportImg =
-  "https://images.unsplash.com/photo-1560264280-88b68371db39?auto=format&fit=crop&w=1200&q=80";
+const contactHeroSlides = [
+  {
+    src: contactOfficeImg,
+    alt: "Welcoming YouWe Group office lounge and reception area",
+    caption: "Welcoming Consultation Space",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1591965293284-79d4586f4520?auto=format&fit=crop&w=1200&q=80",
+    alt: "Clean contemporary client meeting lounge",
+    caption: "Dedicated Client Support",
+  },
+];
+
+const contactSupportSlides = [
+  {
+    src: "https://images.unsplash.com/photo-1560264280-88b68371db39?auto=format&fit=crop&w=1200&q=80",
+    alt: "YouWe Group customer support and advisory team at their desks",
+    caption: "Responsive Enquiry Desk",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80",
+    alt: "Advisors collaborating to answer client queries",
+    caption: "Coordinated Next Steps",
+  },
+];
 import {
   Phone,
   Mail,
@@ -72,34 +97,35 @@ Please contact me regarding my enquiry.
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
             <div className="lg:col-span-7 max-w-3xl">
+              <Reveal>
+                <p className="text-[#C6A45A] uppercase tracking-[3px] text-xs sm:text-sm font-semibold mb-4 sm:mb-5">
+                  Get In Touch
+                </p>
 
-              <p className="text-[#C6A45A] uppercase tracking-[3px] text-xs sm:text-sm font-semibold mb-4 sm:mb-5">
-                Get In Touch
-              </p>
+                <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold leading-tight mb-5 sm:mb-6">
+                  Contact{" "}
+                  <span className="text-[#C6A45A]">
+                    YouWe Group
+                  </span>
+                </h1>
 
-              <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold leading-tight mb-5 sm:mb-6">
-                Contact{" "}
-                <span className="text-[#C6A45A]">
-                  YouWe Group
-                </span>
-              </h1>
-
-              <p className="text-gray-200 text-base sm:text-lg leading-relaxed max-w-2xl">
-                Have a loan, property or partnership enquiry?
-                Share your requirements and our team will get
-                back to you.
-              </p>
-
+                <p className="text-gray-200 text-base sm:text-lg leading-relaxed max-w-2xl">
+                  Have a loan, property or partnership enquiry?
+                  Share your requirements and our team will get
+                  back to you.
+                </p>
+              </Reveal>
             </div>
 
             <div className="lg:col-span-5">
-              <div className="rounded-2xl overflow-hidden shadow-2xl border border-[#C6A45A]/30 aspect-[16/10]">
-                <img
-                  src={contactOfficeImg}
-                  alt="Welcoming YouWe Group office lounge and reception area"
-                  className="w-full h-full object-cover"
+              <ScrollGlide offset={38}>
+                <ImageSlider
+                  slides={contactHeroSlides}
+                  interval={2500}
+                  priority
+                  className="rounded-2xl shadow-2xl border border-[#C6A45A]/30 aspect-[16/10]"
                 />
-              </div>
+              </ScrollGlide>
             </div>
 
           </div>
@@ -113,7 +139,8 @@ Please contact me regarding my enquiry.
           <div className="grid lg:grid-cols-5 gap-10 lg:gap-12">
 
             {/* Contact Information */}
-            <div className="lg:col-span-2">
+            <ScrollGlide offset={26} className="lg:col-span-2">
+              <Reveal>
 
               <p className="text-[#C6A45A] uppercase tracking-widest text-sm font-semibold mb-3">
                 Contact Information
@@ -193,19 +220,17 @@ Please contact me regarding my enquiry.
 
               </div>
 
-              <div className="mt-10 rounded-2xl overflow-hidden shadow-sm border border-gray-200 h-56">
-                <img
-                  src={contactSupportImg}
-                  alt="YouWe Group customer support and advisory team at their desks"
-                  loading="lazy"
-                  className="w-full h-full object-cover"
-                />
-              </div>
+              <ImageSlider
+                slides={contactSupportSlides}
+                interval={2700}
+                className="mt-10 rounded-2xl shadow-sm border border-gray-200 h-56"
+              />
 
-            </div>
+              </Reveal>
+            </ScrollGlide>
 
             {/* Contact Form */}
-            <div className="lg:col-span-3">
+            <Reveal delay={0.25} className="lg:col-span-3">
 
               <div className="bg-white rounded-2xl shadow-sm p-5 sm:p-7 md:p-10">
 
@@ -351,7 +376,7 @@ Please contact me regarding my enquiry.
 
               </div>
 
-            </div>
+            </Reveal>
 
           </div>
 

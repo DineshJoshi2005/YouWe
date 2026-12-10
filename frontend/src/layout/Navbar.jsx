@@ -3,6 +3,7 @@ import { useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import logoImg from "../assets/images/logo.jpeg";
+import { ScrollProgressBar } from "../components/MotionPrimitives";
 
 const Navbar = () => {
     const [openForPath, setOpenForPath] = useState(null);
@@ -129,6 +130,8 @@ const Navbar = () => {
                     </div>
                 </div>
             )}
+
+            <ScrollProgressBar />
         </nav>
     );
 };

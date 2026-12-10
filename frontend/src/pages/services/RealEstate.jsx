@@ -3,12 +3,64 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { siteConfig } from "../../config/siteConfig";
 import PartnerLogo from "../../components/PartnerLogo";
+import ImageSlider from "../../components/ImageSlider";
+import {
+  Reveal,
+  StaggerGrid,
+  StaggerItem,
+  ScrollGlide,
+  ScrollParallaxImage,
+} from "../../components/MotionPrimitives";
 import realestateHeroImg from "../../assets/images/realestate-hero.jpg";
 import propertyBuyImg from "../../assets/images/property-buy.jpg";
 import propertyCommercialImg from "../../assets/images/property-commercial.jpg";
 
-const propertySellImg =
-  "https://images.unsplash.com/photo-1513584684374-8bab748fbf90?auto=format&fit=crop&w=1200&q=80";
+const realEstateHeroSlides = [
+  {
+    src: realestateHeroImg,
+    alt: "Modern luxury residential apartment building with landscaped walkways",
+    caption: "Luxury Urban Living",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
+    alt: "Contemporary luxury villa exterior with glass windows",
+    caption: "Modern Villas & Residences",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80",
+    alt: "Upscale residential community architecture",
+    caption: "Prime NCR & Global Projects",
+  },
+];
+
+const buyPropertySlides = [
+  {
+    src: propertyBuyImg,
+    alt: "Bright luxury apartment living room with key on marble table",
+    caption: "Apartments & Luxury Homes",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80",
+    alt: "Keys to a new residential property",
+    caption: "Verified Property Opportunities",
+  },
+];
+
+const sellPropertySlides = [
+  {
+    src: "https://images.unsplash.com/photo-1513584684374-8bab748fbf90?auto=format&fit=crop&w=1200&q=80",
+    alt: "Modern residential house exterior ready for property listing",
+    caption: "Residential & Commercial Listings",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1200&q=80",
+    alt: "Contemporary villa property exterior",
+    caption: "Connect With Buyers",
+  },
+];
+
+const propertyFinancingImg =
+  "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1000&q=80";
 const residentialCategoryImg =
   "https://images.unsplash.com/photo-1676794944553-399cade9cd39?auto=format&fit=crop&w=1200&q=80";
 import {
@@ -326,48 +378,51 @@ Thank you.
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-28">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7">
-              <p className="text-[#C6A45A] uppercase tracking-[0.2em] font-semibold text-xs sm:text-sm mb-4">
-                Real Estate
-              </p>
+              <Reveal>
+                <p className="text-[#C6A45A] uppercase tracking-[0.2em] font-semibold text-xs sm:text-sm mb-4">
+                  Real Estate
+                </p>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight max-w-3xl">
-                Explore Real Estate with YouWe Group
-              </h1>
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight max-w-3xl">
+                  Explore Real Estate with YouWe Group
+                </h1>
 
-              <p className="text-gray-200 text-base sm:text-lg leading-relaxed max-w-2xl mt-5 sm:mt-6">
-                Browse residential and commercial property opportunities,
-                compare locations and request guidance for buying or selling.
-                Our team can also help you explore relevant property financing
-                options.
-              </p>
+                <p className="text-gray-200 text-base sm:text-lg leading-relaxed max-w-2xl mt-5 sm:mt-6">
+                  Browse residential and commercial property opportunities,
+                  compare locations and request guidance for buying or selling.
+                  Our team can also help you explore relevant property financing
+                  options.
+                </p>
 
-              <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 mt-7 sm:mt-8">
-                <a
-                  href="#property-enquiry"
-                  className="inline-flex items-center justify-center gap-3 bg-[#C6A45A] text-[#123E32] px-6 sm:px-7 py-3.5 rounded-md font-semibold hover:bg-white transition"
-                >
-                  Make an Enquiry
-                  <ArrowRight size={19} />
-                </a>
+                <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 mt-7 sm:mt-8">
+                  <a
+                    href="#property-enquiry"
+                    className="inline-flex items-center justify-center gap-3 bg-[#C6A45A] text-[#123E32] px-6 sm:px-7 py-3.5 rounded-md font-semibold hover:bg-white transition"
+                  >
+                    Make an Enquiry
+                    <ArrowRight size={19} />
+                  </a>
 
-                <a
-                  href="#property-types"
-                  className="inline-flex items-center justify-center gap-3 border border-white/40 text-white px-6 sm:px-7 py-3.5 rounded-md font-semibold hover:bg-white hover:text-[#123E32] transition"
-                >
-                  Explore Properties
-                  <ArrowUpRight size={19} />
-                </a>
-              </div>
+                  <a
+                    href="#property-types"
+                    className="inline-flex items-center justify-center gap-3 border border-white/40 text-white px-6 sm:px-7 py-3.5 rounded-md font-semibold hover:bg-white hover:text-[#123E32] transition"
+                  >
+                    Explore Properties
+                    <ArrowUpRight size={19} />
+                  </a>
+                </div>
+              </Reveal>
             </div>
 
             <div className="lg:col-span-5">
-              <div className="rounded-2xl overflow-hidden shadow-2xl border border-[#C6A45A]/30 aspect-[4/3]">
-                <img
-                  src={realestateHeroImg}
-                  alt="Modern luxury residential apartment building with landscaped walkways"
-                  className="w-full h-full object-cover"
+              <ScrollGlide offset={42}>
+                <ImageSlider
+                  slides={realEstateHeroSlides}
+                  interval={2400}
+                  priority
+                  className="rounded-2xl shadow-2xl border border-[#C6A45A]/30 aspect-[4/3]"
                 />
-              </div>
+              </ScrollGlide>
             </div>
           </div>
         </div>
@@ -396,7 +451,7 @@ Thank you.
       {/* BUY AND SELL */}
       <section className="bg-white py-14 sm:py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+          <Reveal className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
             <p className="text-[#C6A45A] uppercase tracking-widest font-semibold text-sm mb-3">
               What Are You Looking For?
             </p>
@@ -408,18 +463,15 @@ Thank you.
             <p className="text-gray-600 mt-5 leading-relaxed">
               Choose the property service that matches your requirement.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="grid md:grid-cols-2 gap-6 sm:gap-8">
-            <div className="bg-[#F7F8F4] rounded-2xl p-6 sm:p-8 lg:p-10 border border-gray-100">
-              <div className="mb-6 sm:mb-7 rounded-xl overflow-hidden h-44 sm:h-52">
-                <img
-                  src={propertyBuyImg}
-                  alt="Bright luxury apartment living room with key on marble table"
-                  loading="lazy"
-                  className="w-full h-full object-cover"
-                />
-              </div>
+          <StaggerGrid className="grid md:grid-cols-2 gap-6 sm:gap-8">
+            <StaggerItem className="bg-[#F7F8F4] rounded-2xl p-6 sm:p-8 lg:p-10 border border-gray-100">
+              <ImageSlider
+                slides={buyPropertySlides}
+                interval={2600}
+                className="mb-6 sm:mb-7 rounded-xl h-44 sm:h-52"
+              />
 
               <div className="w-16 h-16 bg-[#123E32]/10 rounded-xl flex items-center justify-center mb-7">
                 <Home size={32} className="text-[#123E32]" />
@@ -468,17 +520,14 @@ Thank you.
                 Explore Buying Options
                 <ArrowRight size={18} />
               </button>
-            </div>
+            </StaggerItem>
 
-            <div className="bg-[#123E32] rounded-2xl p-6 sm:p-8 lg:p-10 text-white">
-              <div className="mb-6 sm:mb-7 rounded-xl overflow-hidden h-44 sm:h-52">
-                <img
-                  src={propertySellImg}
-                  alt="Modern residential house exterior ready for property listing"
-                  loading="lazy"
-                  className="w-full h-full object-cover"
-                />
-              </div>
+            <StaggerItem className="bg-[#123E32] rounded-2xl p-6 sm:p-8 lg:p-10 text-white">
+              <ImageSlider
+                slides={sellPropertySlides}
+                interval={2800}
+                className="mb-6 sm:mb-7 rounded-xl h-44 sm:h-52"
+              />
 
               <div className="w-16 h-16 bg-white/10 rounded-xl flex items-center justify-center mb-7">
                 <KeyRound size={32} className="text-[#C6A45A]" />
@@ -527,15 +576,15 @@ Thank you.
                 List Your Property
                 <ArrowRight size={18} />
               </button>
-            </div>
-          </div>
+            </StaggerItem>
+          </StaggerGrid>
         </div>
       </section>
 
       {/* PROPERTY CATEGORIES */}
       <section id="property-types" className="py-14 sm:py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+          <Reveal className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
             <p className="text-[#C6A45A] uppercase tracking-widest font-semibold text-sm mb-3">
               Property Categories
             </p>
@@ -548,25 +597,22 @@ Thank you.
               Explore property categories based on your personal,
               residential or business requirements.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="grid md:grid-cols-2 gap-6 sm:gap-8">
+          <StaggerGrid className="grid md:grid-cols-2 gap-6 sm:gap-8">
             {propertyTypes.map((property) => {
               const Icon = property.icon;
 
               return (
-                <div
+                <StaggerItem
                   key={property.title}
                   className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-100 shadow-sm hover:shadow-lg transition"
                 >
-                  <div className="mb-6 rounded-xl overflow-hidden h-44 sm:h-52">
-                    <img
-                      src={property.image}
-                      alt={property.imageAlt}
-                      loading="lazy"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
+                  <ScrollParallaxImage
+                    src={property.image}
+                    alt={property.imageAlt}
+                    className="mb-6 rounded-xl h-44 sm:h-52"
+                  />
 
                   <div className="w-14 h-14 bg-[#123E32]/10 rounded-xl flex items-center justify-center mb-6">
                     <Icon size={28} className="text-[#123E32]" />
@@ -601,17 +647,17 @@ Thank you.
                     Make an Enquiry
                     <ArrowRight size={18} />
                   </a>
-                </div>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
       {/* LOCATIONS */}
       <section className="bg-white py-14 sm:py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+          <Reveal className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
             <p className="text-[#C6A45A] uppercase tracking-widest font-semibold text-sm mb-3">
               Find Your Preferred Location
             </p>
@@ -624,22 +670,19 @@ Thank you.
               Explore property opportunities across selected locations,
               subject to available listings.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <StaggerGrid className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {locations.map((location) => (
-              <div
+              <StaggerItem
                 key={location.name}
                 className="bg-[#F7F8F4] rounded-xl p-6 border border-gray-100"
               >
-                <div className="mb-5 rounded-lg overflow-hidden h-36">
-                  <img
-                    src={location.image}
-                    alt={location.imageAlt}
-                    loading="lazy"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
+                <ScrollParallaxImage
+                  src={location.image}
+                  alt={location.imageAlt}
+                  className="mb-5 rounded-lg h-36"
+                />
 
                 <div className="w-12 h-12 rounded-full bg-[#123E32]/10 flex items-center justify-center mb-5">
                   <MapPin size={24} className="text-[#123E32]" />
@@ -669,16 +712,16 @@ Thank you.
                   Enquire Here
                   <ArrowRight size={16} />
                 </button>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
       {/* DEVELOPER PARTNERS */}
       <section className="bg-white py-14 sm:py-16 lg:py-20 border-t border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+          <Reveal className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
             <p className="text-[#C6A45A] uppercase tracking-widest font-semibold text-sm mb-3">
               Developer Network
             </p>
@@ -691,11 +734,11 @@ Thank you.
               Explore residential and commercial projects across reputed
               developers in India and Dubai.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <StaggerGrid stagger={0.05} className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {realEstateDevelopers.map((developer) => (
-              <div
+              <StaggerItem
                 key={developer.name}
                 className="bg-[#F7F8F4] rounded-xl p-4 sm:p-5 border border-gray-100 hover:border-[#C6A45A] hover:shadow-md transition flex flex-col items-center text-center"
               >
@@ -710,16 +753,16 @@ Thank you.
                 <p className="text-xs sm:text-sm text-gray-500 mt-1">
                   {developer.location}
                 </p>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
       {/* PROCESS */}
       <section className="py-14 sm:py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+          <Reveal className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
             <p className="text-[#C6A45A] uppercase tracking-widest font-semibold text-sm mb-3">
               How We Work
             </p>
@@ -732,11 +775,11 @@ Thank you.
               From understanding your requirement to coordinating a
               property visit, we aim to keep the process clear.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+          <StaggerGrid className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
             {processSteps.map((step) => (
-              <div
+              <StaggerItem
                 key={step.number}
                 className="bg-white rounded-xl p-7 border border-gray-100 shadow-sm"
               >
@@ -751,40 +794,48 @@ Thank you.
                 <p className="text-gray-600 text-sm leading-relaxed">
                   {step.description}
                 </p>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
       {/* FINANCE CROSS LINK */}
       <section className="bg-white py-10 sm:py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#F7F8F4] rounded-2xl p-6 sm:p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 sm:gap-7">
-            <div>
-              <p className="text-[#C6A45A] uppercase tracking-widest font-semibold text-sm mb-3">
-                Property Financing
-              </p>
+          <Reveal>
+            <div className="bg-[#F7F8F4] rounded-2xl p-6 sm:p-8 md:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 sm:gap-8">
+              <ScrollParallaxImage
+                src={propertyFinancingImg}
+                alt="Modern residential house representing property financing"
+                className="w-full lg:w-64 h-44 rounded-xl shrink-0"
+              />
 
-              <h2 className="text-2xl md:text-3xl font-bold text-[#123E32]">
-                Need Financing for Your Property?
-              </h2>
+              <div className="flex-1">
+                <p className="text-[#C6A45A] uppercase tracking-widest font-semibold text-sm mb-3">
+                  Property Financing
+                </p>
 
-              <p className="text-gray-600 mt-3 max-w-2xl">
-                Explore home loan options alongside your property enquiry.
-                Financing remains subject to lender eligibility and
-                property assessment.
-              </p>
+                <h2 className="text-2xl md:text-3xl font-bold text-[#123E32]">
+                  Need Financing for Your Property?
+                </h2>
+
+                <p className="text-gray-600 mt-3 max-w-2xl">
+                  Explore home loan options alongside your property enquiry.
+                  Financing remains subject to lender eligibility and
+                  property assessment.
+                </p>
+              </div>
+
+              <Link
+                to="/services/banking-finance"
+                className="inline-flex items-center gap-2 shrink-0 bg-[#123E32] text-white px-6 py-3 rounded-md font-semibold hover:bg-[#C6A45A] hover:text-[#123E32] transition"
+              >
+                Explore Finance
+                <ArrowRight size={18} />
+              </Link>
             </div>
-
-            <Link
-              to="/services/banking-finance"
-              className="inline-flex items-center gap-2 shrink-0 bg-[#123E32] text-white px-6 py-3 rounded-md font-semibold hover:bg-[#C6A45A] hover:text-[#123E32] transition"
-            >
-              Explore Finance
-              <ArrowRight size={18} />
-            </Link>
-          </div>
+          </Reveal>
         </div>
       </section>
 

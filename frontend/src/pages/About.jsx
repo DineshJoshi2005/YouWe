@@ -1,9 +1,44 @@
 
 import { Link } from "react-router-dom";
 import loanBusinessImg from "../assets/images/loan-business.jpg";
+import ImageSlider from "../components/ImageSlider";
+import {
+    Reveal,
+    StaggerGrid,
+    StaggerItem,
+    ScrollGlide,
+    ScrollParallaxImage,
+} from "../components/MotionPrimitives";
 
-const aboutConsultImg =
-    "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80";
+const aboutHeroSlides = [
+    {
+        src: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80",
+        alt: "YouWe Group advisory team collaborating in a modern office",
+        caption: "Collaborative Client Guidance",
+    },
+    {
+        src: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80",
+        alt: "Team working together on financial and property enquiries",
+        caption: "Dedicated Team Coordination",
+    },
+    {
+        src: "https://images.unsplash.com/photo-1639485529326-a12df10446c4?auto=format&fit=crop&w=1200&q=80",
+        alt: "Modern glass conference room for client consultations",
+        caption: "Transparent Communication",
+    },
+];
+const whatWeDoSlides = [
+    {
+        src: loanBusinessImg,
+        alt: "Advisors reviewing client requirements together",
+        caption: "Application Coordination",
+    },
+    {
+        src: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=80",
+        alt: "Team discussing client property and finance needs",
+        caption: "Personalised Guidance",
+    },
+];
 const companyStoryBuildingImg =
     "https://images.unsplash.com/photo-1554435493-93422e8220c8?auto=format&fit=crop&w=1200&q=80";
 const visionImg =
@@ -95,49 +130,52 @@ const About = () => {
                     <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
                         <div className="lg:col-span-7 max-w-3xl">
-                            <p className="text-[#C6A45A] uppercase tracking-[3px] text-xs sm:text-sm font-semibold mb-4 sm:mb-5">
-                                Who We Are
-                            </p>
+                            <Reveal>
+                                <p className="text-[#C6A45A] uppercase tracking-[3px] text-xs sm:text-sm font-semibold mb-4 sm:mb-5">
+                                    Who We Are
+                                </p>
 
-                            <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold leading-tight mb-5 sm:mb-6">
-                                About{" "}
-                                <span className="text-[#C6A45A]">
-                                    YouWe Group
-                                </span>
-                            </h1>
+                                <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold leading-tight mb-5 sm:mb-6">
+                                    About{" "}
+                                    <span className="text-[#C6A45A]">
+                                        YouWe Group
+                                    </span>
+                                </h1>
 
-                            <p className="text-gray-200 text-base sm:text-lg leading-relaxed max-w-2xl">
-                                Your Trusted Partner in Property & Finance.
-                                We aim to make financial and property decisions
-                                easier to navigate through clear communication,
-                                coordination and customer support.
-                            </p>
+                                <p className="text-gray-200 text-base sm:text-lg leading-relaxed max-w-2xl">
+                                    Your Trusted Partner in Property & Finance.
+                                    We aim to make financial and property decisions
+                                    easier to navigate through clear communication,
+                                    coordination and customer support.
+                                </p>
 
-                            <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 mt-7 sm:mt-8">
-                                <Link
-                                    to="/services"
-                                    className="bg-[#C6A45A] text-[#123E32] px-6 sm:px-7 py-3 rounded-md font-semibold text-center hover:bg-[#d8b96f] transition"
-                                >
-                                    Explore Our Services
-                                </Link>
+                                <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 mt-7 sm:mt-8">
+                                    <Link
+                                        to="/services"
+                                        className="bg-[#C6A45A] text-[#123E32] px-6 sm:px-7 py-3 rounded-md font-semibold text-center hover:bg-[#d8b96f] transition"
+                                    >
+                                        Explore Our Services
+                                    </Link>
 
-                                <Link
-                                    to="/contact-us"
-                                    className="border border-white px-6 sm:px-7 py-3 rounded-md font-semibold text-center hover:bg-white hover:text-[#123E32] transition"
-                                >
-                                    Contact Us
-                                </Link>
-                            </div>
+                                    <Link
+                                        to="/contact-us"
+                                        className="border border-white px-6 sm:px-7 py-3 rounded-md font-semibold text-center hover:bg-white hover:text-[#123E32] transition"
+                                    >
+                                        Contact Us
+                                    </Link>
+                                </div>
+                            </Reveal>
                         </div>
 
                         <div className="lg:col-span-5">
-                            <div className="rounded-2xl overflow-hidden shadow-2xl border border-[#C6A45A]/30 aspect-[4/3]">
-                                <img
-                                    src={aboutConsultImg}
-                                    alt="YouWe Group advisory team collaborating in a modern office"
-                                    className="w-full h-full object-cover"
+                            <ScrollGlide offset={42}>
+                                <ImageSlider
+                                    slides={aboutHeroSlides}
+                                    interval={2400}
+                                    priority
+                                    className="rounded-2xl shadow-2xl border border-[#C6A45A]/30 aspect-[4/3]"
                                 />
-                            </div>
+                            </ScrollGlide>
                         </div>
 
                     </div>
@@ -150,44 +188,43 @@ const About = () => {
 
                     <div className="grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
 
-                        <div>
-                            <p className="text-[#C6A45A] uppercase tracking-widest text-sm font-semibold mb-3">
-                                Our Story
-                            </p>
+                        <ScrollGlide offset={26}>
+                            <Reveal>
+                                <p className="text-[#C6A45A] uppercase tracking-widest text-sm font-semibold mb-3">
+                                    Our Story
+                                </p>
 
-                            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#123E32] mb-5 sm:mb-6">
-                                Bringing Finance & Real Estate Together
-                            </h2>
+                                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#123E32] mb-5 sm:mb-6">
+                                    Bringing Finance & Real Estate Together
+                                </h2>
 
-                            <p className="text-gray-600 leading-8 mb-5">
-                                YouWe Group is a service-focused business working
-                                across financial solutions and real estate assistance.
-                                We aim to simplify the process of exploring loan
-                                options and property opportunities through clear
-                                communication, coordination and customer support.
-                            </p>
+                                <p className="text-gray-600 leading-8 mb-5">
+                                    YouWe Group is a service-focused business working
+                                    across financial solutions and real estate assistance.
+                                    We aim to simplify the process of exploring loan
+                                    options and property opportunities through clear
+                                    communication, coordination and customer support.
+                                </p>
 
-                            <p className="text-gray-600 leading-8">
-                                Whether you are an individual exploring financing
-                                options, a professional looking for financial
-                                assistance, or a buyer or seller navigating the
-                                property market, we aim to understand your needs
-                                and help you explore relevant opportunities.
-                            </p>
-                        </div>
+                                <p className="text-gray-600 leading-8">
+                                    Whether you are an individual exploring financing
+                                    options, a professional looking for financial
+                                    assistance, or a buyer or seller navigating the
+                                    property market, we aim to understand your needs
+                                    and help you explore relevant opportunities.
+                                </p>
+                            </Reveal>
+                        </ScrollGlide>
 
                         {/* Visual Card */}
-                        <div className="relative">
+                        <ScrollGlide offset={-36} className="relative">
                             <div className="bg-[#123E32] rounded-2xl p-6 sm:p-10 md:p-12 text-white">
 
-                                <div className="rounded-xl overflow-hidden h-44 mb-6">
-                                    <img
-                                        src={companyStoryBuildingImg}
-                                        alt="Modern corporate glass tower architecture"
-                                        loading="lazy"
-                                        className="w-full h-full object-cover"
-                                    />
-                                </div>
+                                <ScrollParallaxImage
+                                    src={companyStoryBuildingImg}
+                                    alt="Modern corporate glass tower architecture"
+                                    className="rounded-xl h-44 mb-6"
+                                />
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
 
@@ -238,7 +275,7 @@ const About = () => {
                                 </div>
 
                             </div>
-                        </div>
+                        </ScrollGlide>
 
                     </div>
                 </div>
@@ -248,7 +285,7 @@ const About = () => {
             <section className="py-14 sm:py-20 bg-white">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-                    <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+                    <Reveal className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
                         <p className="text-[#C6A45A] uppercase tracking-widest text-sm font-semibold mb-3">
                             Who We Serve
                         </p>
@@ -262,9 +299,9 @@ const About = () => {
                             businesses with different financial and property
                             requirements.
                         </p>
-                    </div>
+                    </Reveal>
 
-                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <StaggerGrid className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
                         {[
                             {
@@ -304,7 +341,7 @@ const About = () => {
                                 icon: <HeartHandshake size={27} />,
                             },
                         ].map((item, index) => (
-                            <div
+                            <StaggerItem
                                 key={index}
                                 className="p-7 border border-gray-200 rounded-xl hover:border-[#C6A45A] hover:shadow-lg transition duration-300"
                             >
@@ -319,10 +356,10 @@ const About = () => {
                                 <p className="text-gray-600 text-sm leading-7">
                                     {item.description}
                                 </p>
-                            </div>
+                            </StaggerItem>
                         ))}
 
-                    </div>
+                    </StaggerGrid>
                 </div>
             </section>
 
@@ -332,78 +369,79 @@ const About = () => {
 
                     <div className="grid md:grid-cols-2 gap-10 lg:gap-12 items-center">
 
-                        <div>
-                            <p className="text-[#C6A45A] uppercase tracking-widest text-sm font-semibold mb-3">
-                                What We Do
-                            </p>
+                        <ScrollGlide offset={26}>
+                            <Reveal>
+                                <p className="text-[#C6A45A] uppercase tracking-widest text-sm font-semibold mb-3">
+                                    What We Do
+                                </p>
 
-                            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#123E32] mb-5 sm:mb-6">
-                                Assistance That Starts With Understanding
-                            </h2>
+                                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#123E32] mb-5 sm:mb-6">
+                                    Assistance That Starts With Understanding
+                                </h2>
 
-                            <p className="text-gray-600 leading-8 mb-8">
-                                From initial enquiries to application coordination
-                                and property discovery, our aim is to make the
-                                process easier to understand and navigate.
-                            </p>
+                                <p className="text-gray-600 leading-8 mb-8">
+                                    From initial enquiries to application coordination
+                                    and property discovery, our aim is to make the
+                                    process easier to understand and navigate.
+                                </p>
 
-                            <div className="space-y-5">
+                                <div className="space-y-5">
 
-                                {[
-                                    "Finance enquiry assessment",
-                                    "Lender introductions",
-                                    "Application coordination",
-                                    "Property discovery",
-                                    "Property site visit coordination",
-                                ].map((item, index) => (
-                                    <div key={index} className="flex items-center gap-3">
-                                        <CheckCircle2
-                                            size={21}
-                                            className="text-[#C6A45A] shrink-0"
-                                        />
+                                    {[
+                                        "Finance enquiry assessment",
+                                        "Lender introductions",
+                                        "Application coordination",
+                                        "Property discovery",
+                                        "Property site visit coordination",
+                                    ].map((item, index) => (
+                                        <div key={index} className="flex items-center gap-3">
+                                            <CheckCircle2
+                                                size={21}
+                                                className="text-[#C6A45A] shrink-0"
+                                            />
 
-                                        <p className="text-gray-700 font-medium">
-                                            {item}
-                                        </p>
-                                    </div>
-                                ))}
+                                            <p className="text-gray-700 font-medium">
+                                                {item}
+                                            </p>
+                                        </div>
+                                    ))}
 
-                            </div>
-                        </div>
+                                </div>
+                            </Reveal>
+                        </ScrollGlide>
 
-                        <div className="bg-white rounded-2xl p-6 sm:p-8 md:p-10 shadow-sm">
-                            <div className="rounded-xl overflow-hidden h-44 sm:h-52 mb-6">
-                                <img
-                                    src={loanBusinessImg}
-                                    alt="Advisors reviewing client requirements together"
-                                    loading="lazy"
-                                    className="w-full h-full object-cover"
+                        <ScrollGlide offset={-36}>
+                            <div className="bg-white rounded-2xl p-6 sm:p-8 md:p-10 shadow-sm">
+                                <ImageSlider
+                                    slides={whatWeDoSlides}
+                                    interval={2600}
+                                    className="rounded-xl h-44 sm:h-52 mb-6"
                                 />
+
+                                <div className="w-14 h-14 rounded-xl bg-[#123E32] text-[#C6A45A] flex items-center justify-center mb-6">
+                                    <Handshake size={30} />
+                                </div>
+
+                                <h3 className="text-2xl font-bold text-[#123E32] mb-4">
+                                    Your Requirements Matter
+                                </h3>
+
+                                <p className="text-gray-600 leading-8 mb-6">
+                                    Every customer has different expectations.
+                                    We aim to understand your needs, share relevant
+                                    information and coordinate the next steps
+                                    based on your requirements.
+                                </p>
+
+                                <Link
+                                    to="/contact-us"
+                                    className="inline-flex items-center gap-2 text-[#123E32] font-semibold hover:text-[#C6A45A] transition"
+                                >
+                                    Talk to Our Team
+                                    <span>→</span>
+                                </Link>
                             </div>
-
-                            <div className="w-14 h-14 rounded-xl bg-[#123E32] text-[#C6A45A] flex items-center justify-center mb-6">
-                                <Handshake size={30} />
-                            </div>
-
-                            <h3 className="text-2xl font-bold text-[#123E32] mb-4">
-                                Your Requirements Matter
-                            </h3>
-
-                            <p className="text-gray-600 leading-8 mb-6">
-                                Every customer has different expectations.
-                                We aim to understand your needs, share relevant
-                                information and coordinate the next steps
-                                based on your requirements.
-                            </p>
-
-                            <Link
-                                to="/contact-us"
-                                className="inline-flex items-center gap-2 text-[#123E32] font-semibold hover:text-[#C6A45A] transition"
-                            >
-                                Talk to Our Team
-                                <span>→</span>
-                            </Link>
-                        </div>
+                        </ScrollGlide>
 
                     </div>
                 </div>
@@ -413,7 +451,7 @@ const About = () => {
             <section className="py-14 sm:py-20 bg-white">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-                    <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+                    <Reveal className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
                         <p className="text-[#C6A45A] uppercase tracking-widest text-sm font-semibold mb-3">
                             Our Purpose
                         </p>
@@ -421,20 +459,17 @@ const About = () => {
                         <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#123E32]">
                             Our Vision & Mission
                         </h2>
-                    </div>
+                    </Reveal>
 
-                    <div className="grid md:grid-cols-2 gap-6 sm:gap-8">
+                    <StaggerGrid className="grid md:grid-cols-2 gap-6 sm:gap-8">
 
                         {/* Vision */}
-                        <div className="bg-[#123E32] text-white p-6 sm:p-9 md:p-12 rounded-2xl">
-                            <div className="rounded-xl overflow-hidden h-44 sm:h-48 mb-6 sm:mb-7">
-                                <img
-                                    src={visionImg}
-                                    alt="Strategic planning session representing YouWe Group vision"
-                                    loading="lazy"
-                                    className="w-full h-full object-cover"
-                                />
-                            </div>
+                        <StaggerItem className="bg-[#123E32] text-white p-6 sm:p-9 md:p-12 rounded-2xl">
+                            <ScrollParallaxImage
+                                src={visionImg}
+                                alt="Strategic planning session representing YouWe Group vision"
+                                className="rounded-xl h-44 sm:h-48 mb-6 sm:mb-7"
+                            />
 
                             <div className="w-14 h-14 rounded-xl bg-white/10 flex items-center justify-center text-[#C6A45A] mb-7">
                                 <Eye size={30} />
@@ -449,18 +484,15 @@ const About = () => {
                                 to navigate through dependable information
                                 and attentive service.
                             </p>
-                        </div>
+                        </StaggerItem>
 
                         {/* Mission */}
-                        <div className="bg-[#F7F8F4] p-6 sm:p-9 md:p-12 rounded-2xl">
-                            <div className="rounded-xl overflow-hidden h-44 sm:h-48 mb-6 sm:mb-7">
-                                <img
-                                    src={missionImg}
-                                    alt="Dedicated team coordinating customer enquiries and goals"
-                                    loading="lazy"
-                                    className="w-full h-full object-cover"
-                                />
-                            </div>
+                        <StaggerItem className="bg-[#F7F8F4] p-6 sm:p-9 md:p-12 rounded-2xl">
+                            <ScrollParallaxImage
+                                src={missionImg}
+                                alt="Dedicated team coordinating customer enquiries and goals"
+                                className="rounded-xl h-44 sm:h-48 mb-6 sm:mb-7"
+                            />
 
                             <div className="w-14 h-14 rounded-xl bg-[#123E32] flex items-center justify-center text-[#C6A45A] mb-7">
                                 <Target size={30} />
@@ -475,9 +507,9 @@ const About = () => {
                                 and support them through enquiries, documentation
                                 and follow-ups.
                             </p>
-                        </div>
+                        </StaggerItem>
 
-                    </div>
+                    </StaggerGrid>
                 </div>
             </section>
 
@@ -485,7 +517,7 @@ const About = () => {
             <section className="py-14 sm:py-20 bg-[#F7F8F4]">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-                    <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+                    <Reveal className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
                         <p className="text-[#C6A45A] uppercase tracking-widest text-sm font-semibold mb-3">
                             What Guides Us
                         </p>
@@ -498,12 +530,12 @@ const About = () => {
                             The principles that guide our approach to
                             customer communication and service.
                         </p>
-                    </div>
+                    </Reveal>
 
-                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <StaggerGrid className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
                         {values.map((value, index) => (
-                            <div
+                            <StaggerItem
                                 key={index}
                                 className="bg-white p-7 rounded-xl border border-gray-100 hover:shadow-lg transition duration-300"
                             >
@@ -518,10 +550,10 @@ const About = () => {
                                 <p className="text-gray-600 text-sm leading-7">
                                     {value.description}
                                 </p>
-                            </div>
+                            </StaggerItem>
                         ))}
 
-                    </div>
+                    </StaggerGrid>
                 </div>
             </section>
 
@@ -529,7 +561,7 @@ const About = () => {
             <section className="py-14 sm:py-20 bg-white">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-                    <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+                    <Reveal className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
                         <p className="text-[#C6A45A] uppercase tracking-widest text-sm font-semibold mb-3">
                             How We Work
                         </p>
@@ -542,12 +574,12 @@ const About = () => {
                             We aim to make the journey from your first enquiry
                             to the next steps simple and understandable.
                         </p>
-                    </div>
+                    </Reveal>
 
-                    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <StaggerGrid className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
 
                         {workflow.map((step, index) => (
-                            <div key={index} className="relative">
+                            <StaggerItem key={index} className="relative">
 
                                 <p className="text-5xl font-bold text-[#C6A45A]/40 mb-5">
                                     {step.number}
@@ -561,10 +593,10 @@ const About = () => {
                                     {step.description}
                                 </p>
 
-                            </div>
+                            </StaggerItem>
                         ))}
 
-                    </div>
+                    </StaggerGrid>
                 </div>
             </section>
 

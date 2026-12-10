@@ -3,16 +3,57 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { siteConfig } from "../../config/siteConfig";
 import PartnerLogo from "../../components/PartnerLogo";
+import ImageSlider from "../../components/ImageSlider";
+import {
+  Reveal,
+  StaggerGrid,
+  StaggerItem,
+  ScrollGlide,
+  ScrollParallaxImage,
+} from "../../components/MotionPrimitives";
 import financeHeroImg from "../../assets/images/finance-hero.jpg";
 import loanHomeImg from "../../assets/images/loan-home.jpg";
 import loanLapImg from "../../assets/images/loan-lap.jpg";
+
+const financeHeroSlides = [
+  {
+    src: financeHeroImg,
+    alt: "Financial consultant reviewing loan plans with a client",
+    caption: "Personalised Loan Guidance",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+    alt: "Financial review and loan eligibility dashboard",
+    caption: "Eligibility & Rate Assessment",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1200&q=80",
+    alt: "Financial market growth analytics",
+    caption: "Business & Capital Growth",
+  },
+];
+
+const workingCapitalSlides = [
+  {
+    src: "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1200&q=80",
+    alt: "Business growth and working capital planning",
+    caption: "Cash-Flow & Working Capital",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1200&q=80",
+    alt: "Business leaders coordinating operational finance",
+    caption: "Operational Credit Facilities",
+  },
+];
 
 const loanPersonalImg =
   "https://images.unsplash.com/photo-1661956600684-97d3a4320e45?auto=format&fit=crop&w=1200&q=80";
 const loanBusinessFundingImg =
   "https://images.unsplash.com/photo-1556740714-a8395b3bf30f?auto=format&fit=crop&w=1200&q=80";
-const workingCapitalImg =
-  "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1200&q=80";
+const eligibilityImg =
+  "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1000&q=80";
+const documentsImg =
+  "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1000&q=80";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -385,48 +426,51 @@ Thank you.
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-28">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7">
-              <p className="text-[#C6A45A] uppercase tracking-[0.2em] font-semibold text-xs sm:text-sm mb-4">
-                Banking & Finance
-              </p>
+              <Reveal>
+                <p className="text-[#C6A45A] uppercase tracking-[0.2em] font-semibold text-xs sm:text-sm mb-4">
+                  Banking & Finance
+                </p>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight max-w-3xl">
-                Financial Solutions for Your Next Step
-              </h1>
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight max-w-3xl">
+                  Financial Solutions for Your Next Step
+                </h1>
 
-              <p className="text-gray-200 text-base sm:text-lg leading-relaxed max-w-2xl mt-5 sm:mt-6">
-                Explore home loans, loans against property, personal loans and
-                business funding options. Our team can guide you through general
-                eligibility, documentation and application coordination with
-                relevant lenders.
-              </p>
+                <p className="text-gray-200 text-base sm:text-lg leading-relaxed max-w-2xl mt-5 sm:mt-6">
+                  Explore home loans, loans against property, personal loans and
+                  business funding options. Our team can guide you through general
+                  eligibility, documentation and application coordination with
+                  relevant lenders.
+                </p>
 
-              <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 mt-7 sm:mt-8">
-                <a
-                  href="#finance-enquiry"
-                  className="inline-flex items-center justify-center gap-3 bg-[#C6A45A] text-[#123E32] px-6 sm:px-7 py-3.5 rounded-md font-semibold hover:bg-white transition"
-                >
-                  Enquire Now
-                  <ArrowRight size={19} />
-                </a>
+                <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 mt-7 sm:mt-8">
+                  <a
+                    href="#finance-enquiry"
+                    className="inline-flex items-center justify-center gap-3 bg-[#C6A45A] text-[#123E32] px-6 sm:px-7 py-3.5 rounded-md font-semibold hover:bg-white transition"
+                  >
+                    Enquire Now
+                    <ArrowRight size={19} />
+                  </a>
 
-                <a
-                  href="#loan-services"
-                  className="inline-flex items-center justify-center gap-3 border border-white/40 text-white px-6 sm:px-7 py-3.5 rounded-md font-semibold hover:bg-white hover:text-[#123E32] transition"
-                >
-                  Explore Services
-                  <ArrowUpRight size={19} />
-                </a>
-              </div>
+                  <a
+                    href="#loan-services"
+                    className="inline-flex items-center justify-center gap-3 border border-white/40 text-white px-6 sm:px-7 py-3.5 rounded-md font-semibold hover:bg-white hover:text-[#123E32] transition"
+                  >
+                    Explore Services
+                    <ArrowUpRight size={19} />
+                  </a>
+                </div>
+              </Reveal>
             </div>
 
             <div className="lg:col-span-5">
-              <div className="rounded-2xl overflow-hidden shadow-2xl border border-[#C6A45A]/30 aspect-[4/3]">
-                <img
-                  src={financeHeroImg}
-                  alt="Financial consultant reviewing loan plans with a client"
-                  className="w-full h-full object-cover"
+              <ScrollGlide offset={42}>
+                <ImageSlider
+                  slides={financeHeroSlides}
+                  interval={2400}
+                  priority
+                  className="rounded-2xl shadow-2xl border border-[#C6A45A]/30 aspect-[4/3]"
                 />
-              </div>
+              </ScrollGlide>
             </div>
           </div>
         </div>
@@ -455,7 +499,7 @@ Thank you.
       {/* LOAN SERVICES */}
       <section id="loan-services" className="py-14 sm:py-16 lg:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+          <Reveal className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
             <p className="text-[#C6A45A] uppercase tracking-widest font-semibold text-sm mb-3">
               Our Finance Services
             </p>
@@ -468,25 +512,22 @@ Thank you.
               Explore different financing categories and understand the
               general requirements associated with each.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="grid md:grid-cols-2 gap-6 sm:gap-8">
+          <StaggerGrid className="grid md:grid-cols-2 gap-6 sm:gap-8">
             {loanServices.map((service) => {
               const Icon = service.icon;
 
               return (
-                <div
+                <StaggerItem
                   key={service.title}
                   className="rounded-2xl border border-gray-100 bg-[#F7F8F4] p-6 sm:p-8 hover:shadow-lg transition"
                 >
-                  <div className="mb-6 rounded-xl overflow-hidden h-44 sm:h-52">
-                    <img
-                      src={service.image}
-                      alt={service.imageAlt}
-                      loading="lazy"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
+                  <ScrollParallaxImage
+                    src={service.image}
+                    alt={service.imageAlt}
+                    className="mb-6 rounded-xl h-44 sm:h-52"
+                  />
 
                   <div className="w-14 h-14 bg-[#123E32]/10 rounded-xl flex items-center justify-center mb-6">
                     <Icon size={28} className="text-[#123E32]" />
@@ -521,17 +562,17 @@ Thank you.
                     Enquire About This Service
                     <ArrowRight size={18} />
                   </a>
-                </div>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
       {/* BANKING PARTNERS */}
       <section className="py-14 sm:py-16 lg:py-20 bg-white border-t border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+          <Reveal className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
             <p className="text-[#C6A45A] uppercase tracking-widest font-semibold text-sm mb-3">
               Lending Network
             </p>
@@ -545,11 +586,11 @@ Thank you.
               private sector banks, and NBFCs to help you explore suitable
               options.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
+          <StaggerGrid stagger={0.05} className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
             {partnerBanks.map((bank) => (
-              <div
+              <StaggerItem
                 key={bank.name}
                 className="bg-[#F7F8F4] rounded-xl p-4 sm:p-5 border border-gray-100 hover:border-[#C6A45A] hover:shadow-md transition flex flex-col items-center text-center"
               >
@@ -564,9 +605,9 @@ Thank you.
                 <p className="text-xs text-gray-500 mt-1">
                   {bank.subtitle}
                 </p>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
 
           <p className="text-center text-xs sm:text-sm text-gray-500 mt-8">
             All loans and financing options remain subject to respective bank or
@@ -579,40 +620,40 @@ Thank you.
       <section className="py-14 sm:py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
-            <div>
-              <p className="text-[#C6A45A] uppercase tracking-widest font-semibold text-sm mb-3">
-                Business Finance
-              </p>
+            <ScrollGlide offset={28}>
+              <Reveal>
+                <p className="text-[#C6A45A] uppercase tracking-widest font-semibold text-sm mb-3">
+                  Business Finance
+                </p>
 
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#123E32]">
-                Working Capital Solutions
-              </h2>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#123E32]">
+                  Working Capital Solutions
+                </h2>
 
-              <p className="text-gray-600 leading-relaxed mt-5">
-                Businesses may explore working-capital facilities to manage
-                operational requirements and cash-flow needs. Available
-                facilities and their terms depend on lender assessment.
-              </p>
+                <p className="text-gray-600 leading-relaxed mt-5">
+                  Businesses may explore working-capital facilities to manage
+                  operational requirements and cash-flow needs. Available
+                  facilities and their terms depend on lender assessment.
+                </p>
 
-              <a
-                href="#finance-enquiry"
-                className="inline-flex items-center gap-2 mt-7 text-[#123E32] font-semibold hover:text-[#C6A45A] transition"
-              >
-                Discuss Your Requirement
-                <ArrowRight size={18} />
-              </a>
+                <a
+                  href="#finance-enquiry"
+                  className="inline-flex items-center gap-2 mt-7 text-[#123E32] font-semibold hover:text-[#C6A45A] transition"
+                >
+                  Discuss Your Requirement
+                  <ArrowRight size={18} />
+                </a>
 
-              <div className="mt-8 rounded-xl overflow-hidden h-52 shadow-sm border border-gray-100">
-                <img
-                  src={workingCapitalImg}
-                  alt="Business growth and working capital planning"
-                  loading="lazy"
-                  className="w-full h-full object-cover"
+                <ImageSlider
+                  slides={workingCapitalSlides}
+                  interval={2600}
+                  className="mt-8 rounded-xl h-52 shadow-sm border border-gray-100"
                 />
-              </div>
-            </div>
+              </Reveal>
+            </ScrollGlide>
 
-            <div className="grid sm:grid-cols-2 gap-5">
+            <ScrollGlide offset={-32}>
+              <div className="grid sm:grid-cols-2 gap-5">
               <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
                 <h3 className="font-bold text-xl text-[#123E32] mb-3">
                   Overdraft (OD)
@@ -643,6 +684,7 @@ Thank you.
                 </p>
               </div>
             </div>
+            </ScrollGlide>
           </div>
         </div>
       </section>
@@ -650,7 +692,7 @@ Thank you.
       {/* ELIGIBILITY & DOCUMENTS */}
       <section className="bg-white py-14 sm:py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+          <Reveal className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
             <p className="text-[#C6A45A] uppercase tracking-widest font-semibold text-sm mb-3">
               Before You Apply
             </p>
@@ -664,10 +706,16 @@ Thank you.
               applicant profile. The following are common areas they may
               review.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="grid md:grid-cols-2 gap-6 sm:gap-10">
-            <div className="bg-[#F7F8F4] rounded-2xl p-6 sm:p-8">
+          <StaggerGrid className="grid md:grid-cols-2 gap-6 sm:gap-10">
+            <StaggerItem className="bg-[#F7F8F4] rounded-2xl p-6 sm:p-8">
+              <ScrollParallaxImage
+                src={eligibilityImg}
+                alt="Financial eligibility and repayment capacity assessment"
+                className="mb-6 rounded-xl h-44"
+              />
+
               <div className="flex items-center gap-3 mb-6">
                 <ShieldCheck size={28} className="text-[#C6A45A]" />
                 <h3 className="text-xl font-bold text-[#123E32]">
@@ -689,9 +737,15 @@ Thank you.
                   </li>
                 ))}
               </ul>
-            </div>
+            </StaggerItem>
 
-            <div className="bg-[#F7F8F4] rounded-2xl p-6 sm:p-8">
+            <StaggerItem className="bg-[#F7F8F4] rounded-2xl p-6 sm:p-8">
+              <ScrollParallaxImage
+                src={documentsImg}
+                alt="Loan documentation checklist and paperwork review"
+                className="mb-6 rounded-xl h-44"
+              />
+
               <div className="flex items-center gap-3 mb-6">
                 <FileText size={28} className="text-[#C6A45A]" />
                 <h3 className="text-xl font-bold text-[#123E32]">
@@ -713,8 +767,8 @@ Thank you.
                   </li>
                 ))}
               </ul>
-            </div>
-          </div>
+            </StaggerItem>
+          </StaggerGrid>
 
           <p className="text-sm text-gray-500 mt-8 text-center">
             Document requirements vary by lender, loan type and applicant
@@ -728,7 +782,7 @@ Thank you.
       {/* PROCESS */}
       <section className="py-14 sm:py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+          <Reveal className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
             <p className="text-[#C6A45A] uppercase tracking-widest font-semibold text-sm mb-3">
               Our Approach
             </p>
@@ -740,11 +794,11 @@ Thank you.
             <p className="text-gray-600 mt-5">
               A step-by-step overview of the typical loan application journey.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <StaggerGrid className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {processSteps.map((step) => (
-              <div
+              <StaggerItem
                 key={step.number}
                 className="bg-white rounded-xl p-7 border border-gray-100 shadow-sm"
               >
@@ -759,9 +813,9 @@ Thank you.
                 <p className="text-gray-600 text-sm leading-relaxed">
                   {step.description}
                 </p>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
 
           <p className="text-center text-sm text-gray-500 mt-8">
             The lender alone decides approval or rejection. Sanction and
