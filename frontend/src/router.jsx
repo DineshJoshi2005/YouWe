@@ -8,6 +8,9 @@ import MainLayout from "./layout/MainLayout";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import FAQ from "./pages/FAQ";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsConditions from "./pages/TermsConditions";
 import NotFound from "./pages/NotFound";
 
 // Service Pages
@@ -43,6 +46,18 @@ const router = createBrowserRouter([
             {
                 path: "contact-us",
                 element: <Contact />,
+            },
+            {
+                path: "faqs",
+                element: <FAQ />,
+            },
+            {
+                path: "privacy-policy",
+                element: <PrivacyPolicy />,
+            },
+            {
+                path: "terms",
+                element: <TermsConditions />,
             },
             {
                 path: "*",

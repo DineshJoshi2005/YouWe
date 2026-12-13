@@ -14,6 +14,7 @@ const Navbar = () => {
         { name: "Home", path: "/" },
         { name: "About Us", path: "/about-us" },
         { name: "Our Services", path: "/services" },
+        { name: "FAQs", path: "/faqs" },
         { name: "Contact Us", path: "/contact-us" },
     ];
 
@@ -23,6 +24,7 @@ const Navbar = () => {
         { name: "Our Services", path: "/services" },
         { name: "Banking & Finance", path: "/services/banking-finance" },
         { name: "Real Estate", path: "/services/real-estate" },
+        { name: "FAQs", path: "/faqs" },
         { name: "Contact Us", path: "/contact-us" },
     ];
 

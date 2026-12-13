@@ -128,6 +128,12 @@ const Footer = () => {
               </li>
 
               <li>
+                <Link to="/faqs" className="hover:text-[#C6A45A] transition">
+                  FAQs
+                </Link>
+              </li>
+
+              <li>
                 <Link to="/contact-us" className="hover:text-[#C6A45A] transition">
                   Contact Us
                 </Link>

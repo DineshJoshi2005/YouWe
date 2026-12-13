@@ -66,7 +66,6 @@ import {
   ClipboardCheck,
   ShieldCheck,
   MessageCircle,
-  ChevronDown,
 } from "lucide-react";
 
 // Confirm with the client that this number is active on WhatsApp.
@@ -102,6 +101,10 @@ const partnerBanks = [
   {
     name: "UBI",
     subtitle: "Union Bank of India",
+    logoUrl:
+      "https://companieslogo.com/img/orig/UNIONBANK.NS-5bba728d.png?t=1720244494",
+    fallbackUrl:
+      "https://th.bing.com/th/id/OIP.VOYigXgnjVHCZ5mGUrWUYwHaGS?pid=ImgRaw&r=0",
     badge: (
       <svg viewBox="0 0 48 48" className="w-11 h-11 shrink-0" aria-hidden="true">
         <rect x="4" y="4" width="40" height="40" rx="8" fill="#00529B" />
@@ -127,7 +130,9 @@ const partnerBanks = [
     name: "BOI",
     subtitle: "Bank of India",
     logoUrl:
-      "https://cspbankmitra.com/wp-content/uploads/2017/10/BOI-Logo-1500x910.png",
+      "https://logos-world.net/wp-content/uploads/2020/11/Bank-of-India-Logo.png",
+    fallbackUrl:
+      "https://th.bing.com/th/id/OIP.OCREBUmg05Y46pMILpcuwAHaEf?pid=ImgRaw&r=0",
     badge: (
       <svg viewBox="0 0 48 48" className="w-11 h-11 shrink-0" aria-hidden="true">
         <rect x="4" y="4" width="40" height="40" rx="8" fill="#00539B" />
@@ -142,6 +147,10 @@ const partnerBanks = [
   {
     name: "Axis Bank",
     subtitle: "Retail & Business Loans",
+    logoUrl:
+      "https://crystalpng.com/wp-content/uploads/2025/09/axis-bank-logo-1024x1024.png",
+    fallbackUrl:
+      "https://th.bing.com/th/id/OIP.qYSeTKcEslWc1Rtvk_K0UQHaHa?pid=ImgRaw&r=0",
     badge: (
       <svg viewBox="0 0 48 48" className="w-11 h-11 shrink-0" aria-hidden="true">
         <rect x="4" y="4" width="40" height="40" rx="8" fill="#97144D" />
@@ -295,34 +304,6 @@ const processSteps = [
   },
 ];
 
-const faqs = [
-  {
-    question: "Does submitting an enquiry guarantee loan approval?",
-    answer:
-      "No. Submitting an enquiry does not guarantee approval. The final decision is made by the lender after reviewing your profile, documents and applicable criteria.",
-  },
-  {
-    question: "What types of loans can I enquire about?",
-    answer:
-      "You can enquire about home loans, loans against property, personal loans, business loans and working-capital facilities.",
-  },
-  {
-    question: "What documents are required for a loan?",
-    answer:
-      "Requirements vary by loan type, applicant profile and lender. Common documents may include identity and address proof, income documents, bank statements and property-related documents where applicable.",
-  },
-  {
-    question: "Can self-employed individuals apply?",
-    answer:
-      "Self-employed professionals and business owners may explore available options, subject to the lender's eligibility requirements and assessment.",
-  },
-  {
-    question: "Are interest rates and charges fixed?",
-    answer:
-      "Interest rates, processing fees, charges and repayment conditions depend on the lender, product and applicant's profile. Please confirm all terms with the lender.",
-  },
-];
-
 export default function BankingFinance() {
   const [formData, setFormData] = useState({
     name: "",
@@ -344,7 +325,6 @@ export default function BankingFinance() {
 
   const [consent, setConsent] = useState(false);
   const [marketingConsent, setMarketingConsent] = useState(false);
-  const [openFaq, setOpenFaq] = useState(0);
   const [error, setError] = useState("");
 
   const handleChange = (e) => {
@@ -597,6 +577,7 @@ Thank you.
                 <PartnerLogo
                   name={bank.name}
                   logoUrl={bank.logoUrl}
+                  fallbackUrl={bank.fallbackUrl}
                   fallbackBadge={bank.badge}
                 />
                 <h3 className="text-base font-bold text-[#123E32]">
@@ -821,51 +802,6 @@ Thank you.
             The lender alone decides approval or rejection. Sanction and
             disbursement are separate stages and depend on lender terms.
           </p>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="bg-white py-14 sm:py-16 lg:py-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-10 sm:mb-12">
-            <p className="text-[#C6A45A] uppercase tracking-widest font-semibold text-sm mb-3">
-              Frequently Asked Questions
-            </p>
-
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#123E32]">
-              Have Questions?
-            </h2>
-          </div>
-
-          <div className="space-y-4">
-            {faqs.map((faq, index) => (
-              <div
-                key={faq.question}
-                className="border border-gray-200 rounded-xl overflow-hidden"
-              >
-                <button
-                  type="button"
-                  onClick={() =>
-                    setOpenFaq(openFaq === index ? -1 : index)
-                  }
-                  className="w-full flex items-center justify-between gap-4 text-left p-5 font-semibold text-[#123E32] hover:bg-[#F7F8F4] transition"
-                >
-                  {faq.question}
-                  <ChevronDown
-                    size={20}
-                    className={`shrink-0 transition-transform ${openFaq === index ? "rotate-180" : ""
-                      }`}
-                  />
-                </button>
-
-                {openFaq === index && (
-                  <div className="px-5 pb-5 text-gray-600 leading-relaxed text-sm">
-                    {faq.answer}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -1151,8 +1087,14 @@ Thank you.
                   className="mt-1 accent-[#123E32]"
                 />
                 <span>
-                  I agree to be contacted about my enquiry and acknowledge the
-                  Privacy Policy. *
+                  I agree to be contacted about my enquiry and acknowledge the{" "}
+                  <Link
+                    to="/privacy-policy"
+                    className="text-[#123E32] font-semibold underline hover:text-[#C6A45A] transition"
+                  >
+                    Privacy Policy
+                  </Link>
+                  . *
                 </span>
               </label>
 

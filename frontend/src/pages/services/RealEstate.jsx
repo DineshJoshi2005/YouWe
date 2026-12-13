@@ -1236,7 +1236,14 @@ Thank you.
 
                 <span>
                   I agree to be contacted about my property enquiry and
-                  acknowledge the Privacy Policy. *
+                  acknowledge the{" "}
+                  <Link
+                    to="/privacy-policy"
+                    className="text-[#123E32] font-semibold underline hover:text-[#C6A45A] transition"
+                  >
+                    Privacy Policy
+                  </Link>
+                  . *
                 </span>
               </label>
             </div>
