@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   FileText,
@@ -7,6 +8,7 @@ import {
   Globe,
   MapPin,
   ArrowRight,
+  ChevronDown,
 } from "lucide-react";
 import { siteConfig } from "../config/siteConfig";
 import { Reveal, ScrollGlide } from "../components/MotionPrimitives";
@@ -397,13 +399,15 @@ const termsSections = [
 ];
 
 export default function TermsConditions() {
+  const [isTocOpen, setIsTocOpen] = useState(false);
+
   return (
-    <main className="bg-[#F7F8F4] text-gray-800">
+    <main className="bg-[#F7F8F4] text-gray-800 overflow-x-clip">
       {/* HERO SECTION */}
-      <section className="bg-[#123E32] text-white py-14 sm:py-20 lg:py-24">
+      <section className="bg-[#123E32] text-white py-12 sm:py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
+            <div className="min-w-0 lg:col-span-8">
               <Reveal>
                 <p className="text-[#C6A45A] uppercase tracking-[3px] text-xs sm:text-sm font-semibold mb-4">
                   YouWe Group | Finance & Real Estate
@@ -420,26 +424,26 @@ export default function TermsConditions() {
                   facilitation services, and real estate assistance.
                 </p>
 
-                <div className="flex flex-wrap gap-4 mt-6 text-xs sm:text-sm text-gray-300">
-                  <span className="bg-white/10 border border-white/15 px-3.5 py-1.5 rounded-full">
+                <div className="flex flex-wrap gap-2.5 sm:gap-4 mt-6 text-xs sm:text-sm text-gray-300">
+                  <span className="bg-white/10 border border-white/15 px-3 py-1.5 sm:px-3.5 rounded-full">
                     <strong className="text-[#C6A45A] font-semibold">
                       Effective Date:
                     </strong>{" "}
-                    Website Launch
+                    15 November 2026
                   </span>
-                  <span className="bg-white/10 border border-white/15 px-3.5 py-1.5 rounded-full">
+                  <span className="bg-white/10 border border-white/15 px-3 py-1.5 sm:px-3.5 rounded-full">
                     <strong className="text-[#C6A45A] font-semibold">
                       Last Updated:
                     </strong>{" "}
-                    Website Launch
+                    15 November 2026
                   </span>
                 </div>
               </Reveal>
             </div>
 
-            <div className="lg:col-span-4">
+            <div className="min-w-0 lg:col-span-4">
               <ScrollGlide offset={24}>
-                <div className="bg-white/10 border border-[#C6A45A]/30 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+                <div className="bg-white/10 border border-[#C6A45A]/30 rounded-2xl p-5 sm:p-8 backdrop-blur-sm">
                   <div className="w-12 h-12 rounded-xl bg-[#C6A45A] text-[#123E32] flex items-center justify-center mb-5">
                     <FileText size={26} />
                   </div>
@@ -460,42 +464,64 @@ export default function TermsConditions() {
       </section>
 
       {/* TERMS CONTENT */}
-      <section className="py-12 sm:py-16 lg:py-20">
+      <section className="py-10 sm:py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            {/* Quick Navigation Sidebar */}
-            <aside className="lg:col-span-4 lg:sticky lg:top-24 bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
-              <p className="text-[#C6A45A] uppercase tracking-widest text-xs font-semibold mb-2">
-                Contents
-              </p>
-              <h2 className="text-lg font-bold text-[#123E32] mb-4">
-                Terms Sections
-              </h2>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-start">
+            {/* Quick Navigation Sidebar (Collapsible on Mobile, Sticky on Desktop) */}
+            <aside className="min-w-0 lg:col-span-4 lg:sticky lg:top-24 bg-white rounded-2xl p-4 sm:p-6 border border-gray-200 shadow-sm">
+              <button
+                type="button"
+                onClick={() => setIsTocOpen((prev) => !prev)}
+                aria-expanded={isTocOpen}
+                className="w-full flex items-center justify-between text-left lg:pointer-events-none"
+              >
+                <div>
+                  <p className="text-[#C6A45A] uppercase tracking-widest text-xs font-semibold mb-1">
+                    Contents
+                  </p>
+                  <h2 className="text-base sm:text-lg font-bold text-[#123E32]">
+                    Terms Sections (1–28)
+                  </h2>
+                </div>
+                <ChevronDown
+                  size={20}
+                  className={`text-[#123E32] shrink-0 transition-transform duration-300 lg:hidden ${
+                    isTocOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
 
-              <nav aria-label="Terms and Conditions sections">
-                <ul className="space-y-1.5 max-h-[60vh] overflow-y-auto pr-1 text-sm">
+              <nav
+                aria-label="Terms and Conditions sections"
+                className={`${isTocOpen ? "block mt-4" : "hidden"} lg:block lg:mt-4`}
+              >
+                <ul className="space-y-1.5 max-h-[55vh] lg:max-h-[60vh] overflow-y-auto pr-1 text-sm">
                   {termsSections.map((sec) => (
                     <li key={sec.id}>
                       <a
                         href={`#${sec.id}`}
-                        className="flex items-center gap-2.5 py-1.5 px-2.5 rounded-lg text-gray-600 hover:text-[#123E32] hover:bg-[#F7F8F4] transition"
+                        onClick={() => setIsTocOpen(false)}
+                        className="flex items-start gap-2.5 py-1.5 px-2.5 rounded-lg text-gray-600 hover:text-[#123E32] hover:bg-[#F7F8F4] transition"
                       >
-                        <span className="text-xs font-bold text-[#C6A45A] w-5 shrink-0">
+                        <span className="text-xs font-bold text-[#C6A45A] w-5 shrink-0 pt-0.5">
                           {sec.number}.
                         </span>
-                        <span className="truncate">{sec.title}</span>
+                        <span className="min-w-0 break-words">{sec.title}</span>
                       </a>
                     </li>
                   ))}
                   <li>
                     <a
                       href="#contact-information"
-                      className="flex items-center gap-2.5 py-1.5 px-2.5 rounded-lg text-gray-600 hover:text-[#123E32] hover:bg-[#F7F8F4] transition"
+                      onClick={() => setIsTocOpen(false)}
+                      className="flex items-start gap-2.5 py-1.5 px-2.5 rounded-lg text-gray-600 hover:text-[#123E32] hover:bg-[#F7F8F4] transition"
                     >
-                      <span className="text-xs font-bold text-[#C6A45A] w-5 shrink-0">
+                      <span className="text-xs font-bold text-[#C6A45A] w-5 shrink-0 pt-0.5">
                         28.
                       </span>
-                      <span className="truncate">Contact Information</span>
+                      <span className="min-w-0 break-words">
+                        Contact Information
+                      </span>
                     </a>
                   </li>
                 </ul>
@@ -503,18 +529,18 @@ export default function TermsConditions() {
             </aside>
 
             {/* Sections 1 - 28 */}
-            <div className="lg:col-span-8 space-y-6">
+            <div className="min-w-0 lg:col-span-8 space-y-5 sm:space-y-6">
               {termsSections.map((section) => (
                 <Reveal key={section.id}>
                   <article
                     id={section.id}
-                    className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-sm"
+                    className="scroll-mt-24 sm:scroll-mt-28 bg-white rounded-2xl p-5 sm:p-8 border border-gray-200 shadow-sm break-words"
                   >
-                    <h2 className="text-xl sm:text-2xl font-bold text-[#123E32] mb-4 flex items-start gap-3">
+                    <h2 className="text-lg sm:text-2xl font-bold text-[#123E32] mb-3 sm:mb-4 flex items-start gap-2.5 sm:gap-3">
                       <span className="text-[#C6A45A] shrink-0">
                         {section.number}.
                       </span>
-                      <span>{section.title}</span>
+                      <span className="min-w-0">{section.title}</span>
                     </h2>
 
                     <div className="space-y-3 text-gray-600 text-sm sm:text-base leading-relaxed">
@@ -587,58 +613,58 @@ export default function TermsConditions() {
               <Reveal>
                 <article
                   id="contact-information"
-                  className="bg-[#123E32] text-white rounded-2xl p-6 sm:p-8 md:p-10 shadow-md"
+                  className="scroll-mt-24 sm:scroll-mt-28 bg-[#123E32] text-white rounded-2xl p-5 sm:p-8 md:p-10 shadow-md break-words"
                 >
-                  <h2 className="text-xl sm:text-2xl font-bold mb-4 flex items-start gap-3">
+                  <h2 className="text-lg sm:text-2xl font-bold mb-4 flex items-start gap-2.5 sm:gap-3">
                     <span className="text-[#C6A45A] shrink-0">28.</span>
-                    <span>Contact Information</span>
+                    <span className="min-w-0">Contact Information</span>
                   </h2>
 
-                  <p className="text-gray-200 text-sm sm:text-base leading-relaxed mb-6">
+                  <p className="text-gray-200 text-sm sm:text-base leading-relaxed mb-5 sm:mb-6">
                     For enquiries, complaints, or clarification regarding these
                     Terms and Conditions, please contact:
                   </p>
 
-                  <div className="bg-white/10 border border-white/15 rounded-xl p-5 sm:p-6 space-y-3 text-sm sm:text-base">
-                    <p className="text-lg font-bold text-[#C6A45A]">
+                  <div className="bg-white/10 border border-white/15 rounded-xl p-4 sm:p-6 space-y-3 text-sm sm:text-base">
+                    <p className="text-base sm:text-lg font-bold text-[#C6A45A]">
                       {siteConfig.siteName}
                     </p>
                     <p className="text-gray-200">
                       Finance & Real Estate Services
                     </p>
 
-                    <div className="flex items-center gap-3 text-gray-200 pt-1">
-                      <MapPin size={18} className="text-[#C6A45A] shrink-0" />
-                      <span>Gurugram, Haryana, India</span>
+                    <div className="flex items-start gap-3 text-gray-200 pt-1">
+                      <MapPin size={18} className="text-[#C6A45A] shrink-0 mt-0.5" />
+                      <span className="min-w-0">Gurugram, Haryana, India</span>
                     </div>
 
-                    <div className="flex items-center gap-3 text-gray-200">
-                      <Globe size={18} className="text-[#C6A45A] shrink-0" />
+                    <div className="flex items-start gap-3 text-gray-200">
+                      <Globe size={18} className="text-[#C6A45A] shrink-0 mt-0.5" />
                       <a
                         href="https://www.youwegroup.online"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hover:text-[#C6A45A] transition break-all"
+                        className="min-w-0 hover:text-[#C6A45A] transition break-all"
                       >
                         https://www.youwegroup.online
                       </a>
                     </div>
 
-                    <div className="flex items-center gap-3 text-gray-200">
-                      <Mail size={18} className="text-[#C6A45A] shrink-0" />
+                    <div className="flex items-start gap-3 text-gray-200">
+                      <Mail size={18} className="text-[#C6A45A] shrink-0 mt-0.5" />
                       <a
                         href={`mailto:${siteConfig.contactEmail}`}
-                        className="hover:text-[#C6A45A] transition break-all"
+                        className="min-w-0 hover:text-[#C6A45A] transition break-all"
                       >
                         {siteConfig.contactEmail}
                       </a>
                     </div>
 
-                    <div className="flex items-center gap-3 text-gray-200">
-                      <Phone size={18} className="text-[#C6A45A] shrink-0" />
+                    <div className="flex items-start gap-3 text-gray-200">
+                      <Phone size={18} className="text-[#C6A45A] shrink-0 mt-0.5" />
                       <a
                         href={`tel:${siteConfig.contactPhone}`}
-                        className="hover:text-[#C6A45A] transition"
+                        className="min-w-0 hover:text-[#C6A45A] transition break-all"
                       >
                         {siteConfig.contactPhone}
                       </a>
