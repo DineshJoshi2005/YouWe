@@ -1,5 +1,6 @@
 
 import { Link } from "react-router-dom";
+import { Star, MapPin, Landmark } from "lucide-react";
 import heroHomeImg from "../assets/images/hero-home.jpg";
 import ImageSlider from "../components/ImageSlider";
 import {
@@ -96,6 +97,36 @@ const whyChooseItems = [
     image:
       "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80",
     imageAlt: "Dedicated corporate advisor ready to guide clients",
+  },
+];
+
+const clientHighlights = [
+  {
+    name: "Rahul Ittan",
+    initials: "RI",
+    service: "Home Loan Balance Transfer",
+    amount: "₹85 Lakh",
+    location: "Gurgaon",
+    quote:
+      "The YouWe Group team made my entire loan process incredibly smooth and hassle-free. I have never experienced such professional and seamless service before. What impressed me the most was their commitment. Once they make a promise, they ensure it is fulfilled. Truly appreciate the dedication and support of the entire YouWe Group team. Thank you for making my experience so effortless!",
+  },
+  {
+    name: "Gulzar Miglani",
+    initials: "GM",
+    service: "Home Loan",
+    amount: "₹75 Lakh",
+    location: "Gurgaon",
+    quote:
+      "Joining hands with YouWe Group has been a great decision for me. Due to certain challenges in my credit history, I was unable to secure a loan despite trying elsewhere. However, the YouWe Group team understood my situation, helped navigate those challenges and made my loan possible. I am genuinely grateful for their efforts, guidance and continuous support. A heartfelt thank you to YouWe Group!",
+  },
+  {
+    name: "Sanjay Miglani",
+    initials: "SM",
+    service: "Home Loan",
+    amount: "₹10 Crore",
+    location: "Gurgaon",
+    quote:
+      "My requirement was very specific: I wanted my home loan exclusively through a government bank. YouWe Group turned this requirement into reality and delivered a solution beyond my expectations. The team understood my financial needs, worked according to my requirements and helped me achieve what I had envisioned. I sincerely appreciate their professionalism, commitment and dedication. Thank you, YouWe Group, for making it happen!",
   },
 ];
 
@@ -363,7 +394,122 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 5. Contact CTA */}
+      {/* 5. Client Testimonials & Milestones */}
+      <section className="py-14 sm:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-[#F7F8F4] border border-gray-200 rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-12 shadow-sm">
+            <Reveal className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
+              <span className="inline-block bg-[#123E32]/10 border border-[#C6A45A]/40 text-[#123E32] uppercase tracking-[2.5px] text-[11px] sm:text-xs font-semibold px-4 py-1.5 rounded-full mb-4">
+                Client Testimonials &amp; Milestones
+              </span>
+
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#123E32] mb-3">
+                What Our Clients Say
+              </h2>
+
+              <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
+                Building relationships through trust, transparency, and timely
+                financial &amp; property facilitation.
+              </p>
+            </Reveal>
+
+            <StaggerGrid className="space-y-4 sm:space-y-5 max-w-5xl mx-auto">
+              {clientHighlights.map((client) => (
+                <StaggerItem
+                  key={client.name}
+                  className="bg-white rounded-2xl p-5 sm:p-6 border border-gray-200/90 hover:border-[#C6A45A] hover:shadow-md transition duration-300"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-3.5">
+                    <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                      <div
+                        aria-hidden="true"
+                        className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#123E32] text-[#C6A45A] font-bold text-base sm:text-lg flex items-center justify-center shrink-0 border border-[#C6A45A]/40 shadow-sm"
+                      >
+                        {client.initials}
+                      </div>
+
+                      <div className="min-w-0">
+                        <h3 className="text-lg sm:text-xl font-bold text-[#123E32] truncate">
+                          {client.name}
+                        </h3>
+
+                        <p className="text-xs sm:text-sm text-gray-600 flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
+                          <span className="inline-flex items-center gap-1.5 font-medium text-[#123E32]">
+                            <Landmark
+                              size={14}
+                              className="text-[#C6A45A] shrink-0"
+                            />
+                            <span>{client.service}</span>
+                          </span>
+                          <span className="text-gray-300" aria-hidden="true">
+                            |
+                          </span>
+                          <span className="font-semibold text-[#123E32]">
+                            {client.amount}
+                          </span>
+                          <span className="text-gray-300" aria-hidden="true">
+                            |
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-gray-500">
+                            <MapPin
+                              size={13}
+                              className="text-[#C6A45A] shrink-0"
+                            />
+                            <span>{client.location}</span>
+                          </span>
+                        </p>
+
+                        <div
+                          className="flex items-center gap-1 mt-1.5"
+                          aria-label="5 out of 5 stars"
+                        >
+                          {[...Array(5)].map((_, i) => (
+                            <Star
+                              key={i}
+                              size={14}
+                              className="fill-[#C6A45A] text-[#C6A45A]"
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 sm:justify-end shrink-0">
+                      <span className="bg-[#123E32] text-[#C6A45A] text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full">
+                        {client.amount}
+                      </span>
+
+                      <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full bg-[#123E32]/10 text-[#123E32] border border-[#123E32]/20">
+                        <MapPin size={13} className="text-[#C6A45A] shrink-0" />
+                        <span>{client.location}</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <p className="text-gray-600 text-sm sm:text-base leading-relaxed border-t border-gray-100 pt-3.5">
+                    “{client.quote}”
+                  </p>
+                </StaggerItem>
+              ))}
+            </StaggerGrid>
+
+            <div className="max-w-5xl mx-auto mt-6 pt-5 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm text-gray-500">
+              <p>
+                Client testimonials and home financing milestones facilitated by
+                YouWe Group.
+              </p>
+              <Link
+                to="/contact-us"
+                className="text-[#123E32] font-semibold hover:text-[#C6A45A] transition shrink-0"
+              >
+                Start Your Application →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Contact CTA */}
       <section className="bg-[#123E32] py-14 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
